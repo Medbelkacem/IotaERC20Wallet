@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Global styles.
+ *
+ * Scope is deliberately narrow: base element defaults and a small number of
+ * cross-cutting concerns. Everything else is a Tailwind utility applied at the
+ * component that needs it, so there is no cascade to reason about when a
+ * component moves.
+ */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* Anchors the `dark:` variant and tells the browser to render native
+       controls (scrollbars, form widgets) in their dark treatment. */
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-base font-sans text-content antialiased;
+    /* Vertical scrollbar always reserved, so navigating between a short and a
+       tall view does not shift the layout horizontally. */
+    overflow-y: scroll;
+  }
+
+  /* Visible, consistent focus ring for keyboard users. Removing outlines
+     without an equivalent replacement makes an interface unusable without a
+     mouse, so the default is kept and merely restyled. */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+
+  /* Strip the number-input spinners. The amount field is a text input with an
+     inputMode of "decimal" — a native number input would reintroduce
+     floating-point semantics at the exact boundary this project defends. */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer utilities {
+  /* Respect a user's reduced-motion preference. Shimmer and slide animations
+     are decorative; for anyone who has asked for less movement, they are not
+     worth the discomfort. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<!--
+  `class="dark"` is set here rather than toggled at runtime: dark is the app's
+  only theme, and applying it in the served HTML avoids the light-coloured
+  flash that occurs when the class is added after React mounts.
+-->
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="IotaERC20Wallet — a secure ERC-20 token wallet with precision-safe 256-bit arithmetic"
+    />
+    <title>IotaERC20Wallet</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
